@@ -1,0 +1,22 @@
+{
+  "name": "passkeybridge",
+  "displayName": "PasskeyBridge",
+  "version": "1.0.0",
+  "description": "Read-only access to your PasskeyBridge organization's identity signals, audit events, alerts, posture findings, passkey coverage and pending recovery requests.",
+  "author": {
+    "name": "PasskeyBridge LLC",
+    "email": "support@passkeybridge.io"
+  },
+  "homepage": "https://passkeybridge.io",
+  "repository": "https://github.com/PasskeyBridge-LLC/passkeybridge-ai-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "passkeybridge",
+    "passkeys",
+    "identity",
+    "security",
+    "audit-log",
+    "mcp"
+  ]
+}
