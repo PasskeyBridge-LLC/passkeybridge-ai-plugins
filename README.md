@@ -1,6 +1,6 @@
 # PasskeyBridge plugin for Cursor
 
-Connects Cursor to the PasskeyBridge remote MCP server at `https://mcp.passkeybridge.io/mcp`. All 10 tools are read-only. PasskeyBridge is an identity threat response service: https://passkeybridge.io
+Connects Cursor to the PasskeyBridge remote MCP server at `https://mcp.passkeybridge.io/mcp`. All 11 tools are read-only. PasskeyBridge is an identity threat response service: https://passkeybridge.io
 
 ## Requirements
 
@@ -47,6 +47,7 @@ An approval lasts at most 90 days. Any administrator can revoke it in PasskeyBri
 | `pkb_list_audit_events` | Lists recent audit-log entries for your organization: when, which action, actor type, resource type and result. Does not return user identities, IP data or free-text details. Newest first. |
 | `pkb_list_alerts` | Lists alerts that fired for your organization's alert rules, with severity, time, channel type, the measured value and whether each was acknowledged. |
 | `pkb_get_posture_findings` | Returns findings from your organization's most recent identity-provider posture scan: check, category, severity, status, score impact and remediation guidance. Evidence details are not returned. |
+| `pkb_get_tls_cert_posture` | Returns the latest TLS certificate check for each verified hostname your organization enrolled. A critical finding means a certificate authority key in the chain is ECDSA P-256, which Chrome rejects from 2027-03-15 00:00 UTC. Advisory findings cover a P-256 or RSA-2048 leaf. When the check is off, available is false and the lists are empty. No address is returned. |
 | `pkb_get_passkey_coverage` | Returns organization-level counts and percentages describing passkey coverage among your organization's PasskeyBridge members: how many have no passkey, exactly one, or two or more, how many have no synced passkey, and how many have confirmed recovery guardians, plus whether hosted passkey relying parties are configured. Aggregates only; no member is identified. Counts from 1 to 4 are withheld (returned as null), as is any count that would reveal one by subtraction, and every count is withheld when the organization has fewer than 5 active members. |
 | `pkb_list_pending_recovery_requests` | Lists account-recovery requests in your organization that are waiting for guardian approval: status, approvals received versus required, age and time until expiry, with opaque request references. Does not identify the account owner or any guardian. When 1 to 4 requests are pending, the count and the list are withheld. |
 | `pkb_get_service_status` | Reports whether the PasskeyBridge API is currently healthy. Returns an overall status, the API version and a timestamp. Contains no customer data. |
